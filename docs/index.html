@@ -1,1 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A machine learning approach to personalized survivor support 
+    for the Tragedy Assistance Program for Survivors (TAPS)">
+    <title>TAPS Survivor Experience | Analytics Case Study</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!--Custom JavaScript-->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="#top">TAPS Survivor Experience <span>| Case Study</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#challenge">Challenge</a>
+            <a href="#methodology">Methodology</a>
+            <a href="#interactive">Interactive Solution</a>
+            <a href="#model">Evaluated Models</a>
+            <a href="#value">Business Value</a>
+            <a href="https://tegistworku11.github.io/#projects">
+                &larr; Back to Portfolio
+            </a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">MACHINE LEARNING · NONPROFIT · BUSINESS VALUE</p>
+                <h1 id="hero-title">Leveraging AI to Enhance the Survivor Experience</h1>
+                <p class="hero-description">Utilizing machine learning to provide tailored
+                    insight and survivor support for the Tragedy Assistance Program for
+                    Survivors (TAPS).
+                </p>
+                <div class="buttons">
+                    <a class="button" href="#interactive">Explore Interactive Dashboard</a>
+                    <a class="button secondary" href="#resources">Research Resources</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container stats" aria-label="Project highlights">
+            <div class="stats-grid">
+                <article class="stats-card"><strong>94.98%</strong>
+                    <p>Reported F1 score</p>
+                </article>
+
+                <article class="stats-card"><strong>4</strong>
+                    <p>Models evaluated</p>
+                </article>
+
+                <article class="stats-card"><strong>6</strong>
+                    <p>Journey categories</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="challenge" class="container content-section">
+            <p class="eyebrow">01 — CHALLENGE</p>
+            <h2>Understanding the Survivor Journey</h2>
+            <p>The Tragedy Assistance Program for Survivors (TAPS) provides support
+                and resources to individuals grieving the loss of a military loved one.</p>
+            <p>Understanding the individual experiences of survivors through survey
+                responses presents an opportunity to deliver more personalized and
+                informed support. However, manually categorizing large volumes of
+                survey responses can be time-consuming and difficult to scale.</p>
+            <h2>Project Objective</h2>
+            <p>Develop a machine learning solution capable of categorizing survivor
+                survey responses into six grief journey categories and demonstrate how
+                these classifications could support employees in understanding survivors'
+                changing experiences over time.</p>
+        </section>
+
+        <section id="methodology" class="container content-section">
+            <p class="eyebrow">02 — METHODOLOGY</p>
+            <h2>Analytical Approach</h2>
+            <p>Supervised classification transforms structured survey responses into
+                a predicted journey category.</p>
+
+            <div class="method-grid">
+                <article>
+                    <span class="step">1</span>
+                    <h3>Survey data</h3>
+                    <p>50 labeled examples and 2,950 unlabeled competition test
+                        responses.</p>
+                </article>
+
+                <article>
+                    <span class="step">2</span>
+                    <h3>Preprocess</h3>
+                    <p>Map response codes, handle missing values and one-hot encode
+                        questions 1–20. Fit the encoder on the training set only.</p>
+                </article>
+
+                <article>
+                    <span class="step">3</span>
+                    <h3>Classify</h3>
+                    <p>Compare four models and tune hyperparameters. Select Multinomial
+                        Naive Bayes (alpha = 0.1) for the demonstration.</p>
+                </article>
+
+                <article>
+                    <span class="step">4</span>
+                    <h3>Visualize</h3>
+                    <p>Export predicted categories and scores, join them to synthetic
+                        survivor histories and display the results in an interactive
+                        dashboard.</p>
+                </article>
+            </div>
+
+            <details class="category-key">
+                <summary>View six classification categories</summary>
+                <ol>
+                    <li>Immediate Grief, Shock &amp; Emotion</li>
+                    <li>Navigating Family Relationships</li>
+                    <li>Learning to Process Grief</li>
+                    <li>Moments That Matter</li>
+                    <li>Feeling Immersed, Connected &amp; Seen</li>
+                    <li>New Growth &amp; Purpose</li>
+                </ol>
+                <p>The labels identify different experiences; they are not rankings of
+                    recovery or distress.</p>
+            </details>
+            <p class="tech-line"><strong>Tools:</strong> Python · pandas · scikit-learn · HTML · CSS · JavaScript · JSON
+            </p>
+
+            </div>
+        </section>
+
+        <section id="interactive" class="container content-section">
+            <p class="eyebrow">04 — INTERACTIVE SOLUTION</p>
+            <h2>Explore Survivor Dashboard</h2>
+            <p>Select a fictional survivor and review their quarterly survey
+                classifications, prediction scores and feedback. This demonstrates a
+                proposed employee workflow using precomputed model results.</p>
+            <div id="survivor-dashboard" class="dashboard" aria-busy="true">
+                <div class="dashboard-header">
+                    <div>
+                        <h3>Survivor Journey Explorer</h3>
+                        <p>2026 · Quarterly survey history</p>
+                    </div>
+                    <span class="demo-tag">Synthetic data</span>
+                </div>
+
+                <div class="dashboard-body">
+                    <label for="survivor-select">Select survivor</label>
+                    <select id="survivor-select" disabled>
+                        <option>Loading profiles…</option>
+                    </select>
+                    <p id="dashboard-error" role="alert" hidden></p>
+                    <div id="dashboard-results" hidden>
+                        <div id="survivor-profile" class="survivor-profile"></div>
+                        <h4>Quarterly journey history</h4>
+                        <div id="journey-timeline" class="journey-timeline" aria-label="Select survey quarter"></div>
+                        <div class="survey-summary" aria-live="polite">
+                            <h4 id="selected-heading">Selected survey</h4>
+                            <div id="survey-details" class="survey-details"></div>
+                            <div id="survey-feedback" class="survey-feedback"></div>
+                            <details id="response-details">
+                                <summary>Review selected survey responses</summary>
+                                <div id="survey-responses"></div>
+                            </details>
+                        </div>
+                        <p class="dashboard-note"><strong>Employee review:</strong> Use the classification, direct
+                            responses and survivor feedback as conversation starters. Grief is not linear. Predictions
+                            are not diagnoses or treatment recommendations and should not replace professional judgment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="model" class="container content-section">
+            <p class="eyebrow">05 — EVALUATED MODELS</p>
+            <h2>Model Performance</h2>
+            <p>During the original competition, four supervised learning models were evaluated. After initial tuning,
+                the reported F1 scores ranged from 88% to 92%; further tuning produced a reported final score of 94.977%
+                for Multinomial Naive Bayes.</p>
+            <div class="model-grid">
+                <article class="model-result">
+                    <p>Selected model</p>
+                    <h3>Multinomial Naive Bayes</h3><strong>94.98%</strong>
+                    <p>Reported final competition F1 score</p>
+                </article>
+                <article class="model-comparison">
+                    <h3>Models evaluated</h3>
+                    <ul>
+                        <li>Random Forest</li>
+                        <li>Multinomial Naive Bayes</li>
+                        <li>Support Vector Classifier (SVC)</li>
+                        <li>Multilayer Perceptron (MLP)</li>
+                    </ul>
+                </article>
+            </div>
+            <p class="note"><strong>Evaluation distinction:</strong> The historical score is reported in the competition
+                project report. Ground-truth competition test labels are unavailable, so it cannot be independently
+                reproduced here. Individual dashboard scores are uncalibrated model probabilities, not F1 scores or
+                clinical confidence.</p>
+        </section>
+
+        <section id="value" class="container content-section">
+            <p class="eyebrow">06 — BUSINESS VALUE</p>
+            <h2>From Analysis to Action</h2>
+            <div class="action-list">
+                <article>
+                    <h3>Operational efficiency</h3>
+                    <p>Reduce repetitive manual survey categorization and organize responses for staff review.</p>
+                </article>
+                <article>
+                    <h3>Personalized support</h3>
+                    <p>Give employees context for conversations and help them explore relevant support resources with
+                        survivors.</p>
+                </article>
+                <article>
+                    <h3>Longitudinal insight</h3>
+                    <p>Build a history of survey responses to understand changes in individual experiences over time.
+                    </p>
+                </article>
+            </div>
+            <h3>Research limitations</h3>
+            <ul>
+                <li>Only 50 labeled training examples; real-world generalizability is not established.</li>
+                <li>Competition test labels are unavailable for independent evaluation.</li>
+                <li>Free-text questions 21 and 22 were excluded from the classifier.</li>
+                <li>Naive Bayes prediction scores are uncalibrated and can be overconfident.</li>
+                <li>Quarterly assessment is a proposed workflow; the demonstration is not an operational TAPS system.
+                </li>
+            </ul>
+            <div id="confidentiality" class="note">
+                <h3>Data confidentiality</h3>
+                <p>The public demonstration uses fictional profiles and synthetic survey responses, with model-generated
+                    classifications. No original individual survivor records are included in these website files.</p>
+            </div>
+        </section>
+
+    </main>
+    <footer id="resources">
+        <div class="container">
+            <h2>Research Resources</h2>
+            <div class="buttons"><a class="button" href="https://business.purdue.edu/events/data4good/">Competition
+                    Reference</a>
+                <a class="button secondary" href="https://github.com/TegistWorku11/taps-survivor-analytics/">GitHub
+                    Repository</a>
+            </div>
+            <p>Tegist Worku · 2026 · <a href="https://tegistworku11.github.io/#projects">Back to Portfolio</a></p>
+        </div>
+    </footer>
+</body>
+
+</html>
